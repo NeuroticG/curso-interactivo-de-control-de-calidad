@@ -112,3 +112,19 @@ h1[tabindex],h2[tabindex]{outline:none}
 .repaso{display:grid;gap:26px;padding:0;list-style:none;counter-reset:r}.repaso>li{display:grid;gap:10px;margin:0;counter-increment:r;max-width:72ch}.repaso>li+li{border-top:1px solid var(--line);padding-top:22px}
 .estado a.bot{flex-direction:column;gap:0;min-width:112px;padding:7px 12px}.estado .solo{background:var(--sup)}
 .tema .raro{color:var(--ink)}
+/* conceptos y fórmulas */
+nav .marca svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:430px){nav{gap:0;padding:0 max(2vw,6px)}nav a{padding:0 4px;font-size:13.5px}}
+input[type=search]{font:inherit;font-size:16px;min-height:48px;width:100%;max-width:460px;border:1.5px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink);padding:8px 14px}
+.filtro{display:grid;gap:10px}.filtro label{font-weight:700}.filtro .fila{margin-top:4px}
+.conceptos{margin-top:14px;display:grid;gap:clamp(40px,6vw,72px)}.conceptos h2{margin-bottom:22px}.grupo+.grupo{margin-top:44px}.grupo>h3{color:var(--sub);font-weight:700;font-stretch:100%;font-size:17px;margin-bottom:12px}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 44px;padding:26px 0;border-top:1px solid var(--line)}
+@media(min-width:900px){.ficha{grid-template-columns:minmax(0,250px) minmax(0,1fr)}}
+.ficha h4{margin:0;font-size:21px;font-weight:800;font-stretch:112%;line-height:1.15;outline:none;text-wrap:balance}.fi-n{display:grid;gap:4px;align-content:start}
+.simb{font-size:17px;font-weight:600;color:light-dark(#1b62b5,#7db8f7);line-height:1.6}
+.fi-c{display:grid;gap:14px;align-content:start}.formula{display:grid;gap:8px;line-height:1.6;font-size:18px;font-weight:600}.formula p{max-width:none;overflow-wrap:anywhere}
+.fi-c dl{margin:0;display:grid;gap:8px}.fi-c dl>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;max-width:78ch}.fi-c dt{font-size:14.5px;color:var(--sub);line-height:1.75}.fi-c dd{margin:0}.fi-c .ojo dt{color:var(--nct);font-weight:700}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.fi-c table{margin-top:6px}.enl{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:15px}.enl a{min-height:32px;display:inline-flex;align-items:center}
+.constantes{margin-top:44px;border-top:1px solid var(--line);padding-top:10px}.constantes td,.constantes th{text-align:right}
+@media(max-width:479px){.filtro .fila{gap:6px}.filtro .fila button{padding:8px 11px;font-size:15px}.fi-c dl>div{grid-template-columns:minmax(0,1fr);gap:0}}

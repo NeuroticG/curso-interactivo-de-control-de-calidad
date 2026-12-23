@@ -1,5 +1,5 @@
 (function (g) {
-  const { h, f } = g.UI, { Labs, TEMAS, NIVELES, Avance, Parciales, Motor, E } = g, V = document.getElementById('vista');
+  const { h, f } = g.UI, { Labs, TEMAS, NIVELES, Avance, Parciales, Conceptos, Motor, E } = g, V = document.getElementById('vista');
   const CORTE = {
     1: { t: '¿El proceso es capaz?', p: 'Capacidad, reprocesos y costos de la calidad. El parcial es una cadena de producción que termina en «¿cuántos kits salen?».', labs: ['capacidad', 'despejes', 'reproceso', 'cadena', 'taguchi', 'costos'], nota: ['Cuidado con las palabras', '«Margen de error de 5» es la discrepancia: VN ± 5. «Tolerancia de 10» es el ancho completo: también VN ± 5.'] },
     2: { t: '¿El proceso cambió?', p: 'Cartas de control, potencia y tiempo de detección. El parcial pregunta cuánto cuesta vigilar y cuánto cuesta tardar en darse cuenta.', labs: ['selector', 'carta', 'potencia', 'ats', 'tiempo'], nota: ['En clase 3σ, en el parcial Z', 'Las hojas de fórmulas usan 3σ. En el parcial la carta de Fase I usa la Z del nivel de confianza: 1,96 al 95 %. Y si una carta ya trae su LSC, su Z se despeja de ahí.'] },
@@ -31,12 +31,12 @@
 
   function inicio() {
     const host = h('div'); V.append(h('section', { cls: 'band campo inicio' }, host)); g.Inicio(host);
-    V.append(h('section', { cls: 'band' }, h('div', { cls: 'tres' }, [1, 2, 3].map(c => { const [a, b] = deCorte(c), P = Parciales.LISTA.filter(p => p.corte === c && !p.archivo); return h('div', { cls: 'pila' }, h('h2', {}, 'Corte ' + c), h('p', {}, CORTE[c].p), h('div', { cls: 'pila', style: 'gap:6px' }, barra(a, b), h('span', { cls: 'meta' }, `${a} de ${b} ejercicios resueltos`)), h('ul', {}, CORTE[c].labs.map(l => h('li', {}, h('a', { href: '#lab-' + l }, Labs[l].nombre)))), h('div', { cls: 'fila' }, h('a', { cls: 'bot', href: '#practica-' + c }, 'Practicar'), P.map(p => h('a', { cls: 'bot', href: '#parcial-' + p.id }, 'Parcial ' + p.semestre)))); }))));
+    V.append(h('section', { cls: 'band' }, h('div', { cls: 'tres' }, [1, 2, 3].map(c => { const [a, b] = deCorte(c), P = Parciales.LISTA.filter(p => p.corte === c && !p.archivo); return h('div', { cls: 'pila' }, h('h2', {}, 'Corte ' + c), h('p', {}, CORTE[c].p), h('div', { cls: 'pila', style: 'gap:6px' }, barra(a, b), h('span', { cls: 'meta' }, `${a} de ${b} ejercicios resueltos`)), h('ul', {}, CORTE[c].labs.map(l => h('li', {}, h('a', { href: '#lab-' + l }, Labs[l].nombre)))), h('div', { cls: 'fila' }, h('a', { cls: 'bot', href: '#practica-' + c }, 'Practicar'), h('a', { cls: 'bot', href: '#conceptos-' + c }, 'Conceptos'), P.map(p => h('a', { cls: 'bot', href: '#parcial-' + p.id }, 'Parcial ' + p.semestre)))); }))));
     const R = Avance.repaso(TEMAS); V.append(h('section', { cls: 'band campo' }, h('div', { cls: 'pila' }, h('h2', {}, R.length ? 'Qué repasar primero' : 'Mi avance'), R.length ? h('ol', { cls: 'repaso' }, repasar(R[0])) : h('p', {}, 'Cuando resuelvas ejercicios o parciales, aquí verás qué repasar primero.'), h('div', {}, h('a', { cls: 'bot', href: '#avance' }, 'Ver mi avance')))));
   }
   function corte(c) {
     const C = CORTE[c];
-    V.append(h('section', { cls: 'band campo' }, h('div', { cls: 'pila' }, h('h1', { tabindex: -1 }, C.t), h('p', {}, C.p), h('ul', { cls: 'indice' }, C.labs.map(l => h('li', {}, h('a', { cls: 'bot', href: '#lab-' + l }, Labs[l].nombre)))))));
+    V.append(h('section', { cls: 'band campo' }, h('div', { cls: 'pila' }, h('h1', { tabindex: -1 }, C.t), h('p', {}, C.p), h('ul', { cls: 'indice' }, C.labs.map(l => h('li', {}, h('a', { cls: 'bot', href: '#lab-' + l }, Labs[l].nombre)))), h('p', {}, h('a', { href: '#conceptos-' + c }, 'Conceptos y fórmulas de este corte')))));
     const b = h('div'); V.append(h('section', { cls: 'band', style: 'padding-top:0' }, b));
     C.labs.forEach((l, i) => { const host = h('div'); const s = h('section', { cls: 'lab', id: 'v-' + l, style: i ? null : 'border-top:0' }, h('header', {}, h('h2', { tabindex: -1 }, Labs[l].nombre), h('p', {}, Labs[l].idea)), host); b.append(s); Labs[l].montar(host); if (i === (c === 1 ? 1 : c === 2 ? 1 : 3)) b.append(h('div', { cls: 'dato', style: 'margin-bottom:36px' }, h('b', {}, C.nota[0]), h('p', {}, C.nota[1]))); });
     V.append(h('section', { cls: 'band campo' }, h('div', { cls: 'pila' }, h('h2', {}, 'Ahora con números'), h('div', {}, temas(c)), h('div', { cls: 'fila' }, Parciales.LISTA.filter(p => p.corte === c && !p.archivo).map(p => h('a', { cls: 'bot pri', href: '#parcial-' + p.id }, 'Resolver el parcial ' + p.semestre))))));
@@ -77,13 +77,15 @@
     else if ((m = /^lab-(\w+)$/.exec(r)) && Labs[m[1]]) { corte(Labs[m[1]].corte); sec = 'corte-' + Labs[m[1]].corte; ir = document.getElementById('v-' + m[1]); }
     else if ((m = /^practica(?:-([123]))?$/.exec(r))) { practica(m[1]); sec = 'practica'; ir = m[1] && document.getElementById('pr-' + m[1]); }
     else if ((m = /^ej-(\w+)-([1-4])$/.exec(r))) { ejercicio(m[1], +m[2]); sec = 'practica'; }
+    else if ((m = /^conceptos(?:-([123]))?$/.exec(r))) { Conceptos.vista(V, +m[1]); sec = 'conceptos'; }
+    else if ((m = /^concepto-([\w-]+)$/.exec(r)) && Conceptos.hay(m[1])) { ir = Conceptos.vista(V, 0, m[1]); sec = 'conceptos'; }
     else if (r === 'avance') { avance(); sec = 'avance'; }
     else if (r === 'parciales') { parciales(); sec = 'parciales'; }
     else if ((m = /^parcial-([\w-]+)(?:\/(\d+))?$/.exec(r)) && Parciales.LISTA.some(p => p.id === m[1])) { Parciales.vista(V, m[1], +m[2]); sec = 'parciales'; }
     else if ((m = /^examen-([\w-]+)$/.exec(r)) && Parciales.LISTA.some(p => p.id === m[1])) { Parciales.examen(V, m[1]); sec = 'parciales'; }
     else inicio();
     document.querySelectorAll('nav a').forEach(a => { const on = a.getAttribute('href') === '#' + sec || (!sec && a.classList.contains('marca')); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-    if (ir) { const va = () => ir.scrollIntoView(); va(); requestAnimationFrame(() => requestAnimationFrame(va)); setTimeout(() => { if (Math.abs(ir.getBoundingClientRect().top) < 400) va(); }, 160); ir.querySelector('h2')?.focus({ preventScroll: true }); } else { scrollTo(0, 0); if (r) V.querySelector('h1')?.focus({ preventScroll: true }); }
+    if (ir) { const va = () => ir.scrollIntoView(); va(); requestAnimationFrame(() => requestAnimationFrame(va)); setTimeout(() => { if (Math.abs(ir.getBoundingClientRect().top) < 400) va(); }, 160); ir.querySelector('h2,h4')?.focus({ preventScroll: true }); } else { scrollTo(0, 0); if (r) V.querySelector('h1')?.focus({ preventScroll: true }); }
   }
   addEventListener('hashchange', ruta); ruta();
   /* al llegar el avance de la nube, se repintan solo las vistas que lo resumen */
