@@ -1,0 +1,51 @@
+Christmas Decor S.A. es una empresa dedicada a la fabricación y distribución de artículos para Navidad. Dentro de sus productos con mayor demanda, se tiene los tradicionales árboles artificiales compuestos por una (1) estructura metálica y doscientas (200) ramas. Además, cada estructura metálica cuenta con un (1) tronco central, siete (7) soportes para las ramas y cuatro (4) varillas base como se muestra en la siguiente imagen.
+! ef-2023-30-arbol.png | 897 | 662 | Árbol de Navidad con sus ramas y su estructura metálica: un tronco central, 7 soportes para las ramas y 4 varillas base.
+A usted lo han contratado para analizar la eficiencia de los diferentes planes de muestreo que se desean implementar en algunas etapas del proceso. A continuación, se describe cada una de ellas.
+# Fabricación de estructuras: tronco central y soportes
+El proceso inicia cortando el acero en tubos de acuerdo con el diseño del árbol para formar el tronco central. Después, cada tronco se recubre con pintura para protegerlo de la corrosión y mejorar su aspecto. Se obtienen 130.500 unidades de este proceso y en esta etapa interesa analizar la altura de cada tronco. Esta debe ser de 2 metros ± 5 centímetros, mientras que el jefe de turno indica que la altura promedio es de 200,8 cm con una desviación estándar de 2,03 cm.
+Por otro lado, se fabrican los soportes de plástico para las ramas mediante el proceso de inyección. Esta operación consiste en verter plástico liquido en un molde para luego enfriarlo y obtener la forma deseada. En este caso, interesa analizar el diámetro de cada soporte. Según el diseño del árbol, cada soporte debe tener 5 cm ± 0,2 cm de diámetro, mientras que del proceso se obtienen soportes con un diámetro promedio de 4,99 cm y desviación estándar de 0,074 cm. Considere que del moldeo por inyección se obtienen 862.350 soportes.
+Los soportes se sujetan al tronco central con unos tornillos para garantizar que todos estén alineados y proporcionen estabilidad a las ramas. Después, las estructuras (tronco + soportes) pasan por una inspección por muestreo antes de ser enviadas a la etapa de ensamble. Para esto, primero se conforman lotes de 10.150 estructuras y cada lote completo se somete a uno de los dos siguientes planes:
+- Opción 1: Plan MIL-STD 105E, nivel de inspección general III y esquema reducido.
+- Opción 2: Plan RBC.
+Se ha acordado un porcentaje de conformidad mínimo admisible del 96%, mientras que el nivel de calidad rechazable es 1.75 veces el nivel de calidad aceptable. Sin embargo, solamente se tiene la siguiente información del plan RBC:
+| % de conformidad | Probabilidad de rechazo
+| 100,0 % | 0,0000
+| 99,5 % | 0,0000
+| 99,0 % | 0,0000
+| 98,5 % | 0,0000
+| 98,0 % | 0,0002
+| 97,5 % | 0,0015
+| 97,0 % | 0,0058
+| 96,5 % | 0,0169
+| 96,0 % | 0,0393
+| 95,5 % | 0,0770
+| 95,0 % | 0,1322
+| 94,5 % | 0,2044
+| 94,0 % | 0,2902
+| 93,5 % | 0,3846
+| 93,0 % | 0,4815
+| 92,5 % | 0,5753
+| 92,0 % | 0,6616
+| 91,5 % | 0,7374
+| 91,0 % | 0,8013
+| 90,5 % | 0,8532
+| 90,0 % | 0,8940
+La empresa desea implementar el plan más conveniente para ambas etapas del proceso (fabricación de estructuras y ensamble). Esto significa que cada lote completo se somete al plan seleccionado y, si el lote es aceptado, se envía a ensamble. Sin embargo, el jefe de calidad desea mejorar el nivel de calidad en los lotes aprobados. Todas las estructuras defectuosas detectadas en la inspección que únicamente tengan un tronco más alto que las especificaciones se reprocesan y quedan conformes. Las demás estructuras defectuosas identificadas en la inspección son retiradas del lote y enviadas a la etapa de reciclaje. Después, los lotes aprobados con el nivel de calidad mejorado son enviados a ensamble.
+# Fabricación de varillas base
+La fabricación de las varillas consiste en cortar un tubo de acero en pequeñas secciones, para luego plegarlas para formar una base estable. Ellas también se recubren con una pintura para protegerlas de la corrosión. En esta etapa interesa analizar el diámetro de cada varilla, el cual debe ser de 1 cm ± 0,5 cm. De la operación se sabe que el diámetro promedio es de 0,99 cm con una desviación estándar de 0,46 cm, y que se fabrican 375.000 unidades. Después, las varillas pasan por un plan CSP-3, antes de enviarse a ensamble. El plan tiene las siguientes características:
+- Se inspeccionan 1 de cada 20 varillas al encontrar 4 unidades conformes sucesivas.
+- Si en inspección fracción se encuentra una varilla no conforme, se revisan las siguientes 5 fracciones, inspeccionando 1 de cada 50. De lo contrario, se continua en inspección fracción.
+- Siempre se inspeccionan las 5 fracciones. La modalidad de inspección cambia con base en el número de varillas no conformes encontradas:
+-- Se reestablece la inspección fracción si todas las varillas inspeccionadas son conformes.
+-- Se reestablece la inspección 100% si se encuentra mínimo 4 varillas no conformes.
+-- Caso contrario, se revisan las siguientes 5 varillas consecutivas.
+- La inspección de las 5 varillas consecutivas se suspende al encontrar 3 unidades no conformes. La modalidad de inspección cambia de la siguiente manera:
+-- Se reestablece la inspección fracción si se encuentra máximo 1 unidad no conforme.
+-- Se reestablece la inspección 100% si se encuentra mínimo 2 unidades no conformes en 5 varillas inspeccionadas.
+-- Caso contrario, se reestablece la inspección de las 5 fracciones.
+Todas las varillas no conformes detectadas se reemplazan por unidades conformes almacenadas en inventario. Una vez completada la inspección por el plan, la producción se envía a la etapa de ensamble.
+# Recepción de ramas
+Las ramas de los árboles son adquiridas a un proveedor externo en lotes de 53.500 unidades. Antes de pasar a ensamble, los lotes son inspeccionados para analizar el peso de las ramas. Dado que un árbol debe ser lo más ligero posible, cada rama debe pesar máximo 152 gramos. Según el proceso del proveedor, cada rama tiene un peso promedio de 149,5 gramos con una desviación estándar de 0,98 gramos. Considere que la empresa recibe 400 lotes de ramas del proveedor. La inspección se realiza utilizando un plan de muestreo por atributos simple, donde se toma una muestra de 16.500 ramas. El lote se acepta si se encuentran como mucho 100 unidades no conformes. Después, todos los lotes de ramas aprobados por el plan de muestreo se envían a la etapa de ensamble.
+# Etapa de ensamble
+Por último, se reciben las estructuras (tronco + soportes), varillas y ramas para el montaje final de los árboles. Las varillas base se sueldan en la estructura y las ramas se añaden en los soportes. Estas se abren para llenar los espacios de tal forma que el árbol sea atractivo para los clientes. Una vez que los árboles son armados, se envían al minorista para su venta.
+? ¿Cuántos árboles no conformes recibe el minorista?

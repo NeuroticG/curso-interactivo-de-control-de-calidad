@@ -1,0 +1,2 @@
+globalThis.document = undefined; for (const f of ['estadistica','mil-std','ui','ejercicios','ejercicios-4','motor']) await import('../js/' + f + '.js');
+const { TEMAS, E } = globalThis, o = []; for (let s = 1; s <= 60; s++) for (const t of TEMAS) { const e = t.gen[3](E.azar(s * 104729)); o.push({ t: t.id, s, x: e.texto.join('\n'), tab: e.tabla?.filas, r: e.pasos.map(p => p.tipo ? p.opciones.find(q => q.ok).x : p.ok) }); } console.log(JSON.stringify(o));

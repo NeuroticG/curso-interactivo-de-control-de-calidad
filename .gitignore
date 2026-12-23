@@ -1,0 +1,11 @@
+# Se generan con los programas de construir/
+control-de-calidad.html
+
+# Nunca se guardan
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+__pycache__/
+*.pyc

@@ -1,0 +1,38 @@
+La Juguetería S.A. es una empresa dedicada a la producción de juguetes para bebés. Sus productos más demandados actualmente son los camiones tolva y mezcladoras. Cada uno está compuesto por 2 pares de ruedas + 1 estructura + 1 accesorio (tolva o trompo), tal como se muestra en la siguiente imagen.
+! ef-2023-10-camiones.png | 1105 | 391 | Camión tolva y camión mezcladora. Cada uno lleva ruedas, una estructura y un accesorio: la tolva o el trompo.
+En esta ocasión, lo han contactado para analizar la eficiencia de la implementación de planes de muestreo en diferentes etapas del proceso de fabricación de los juguetes, desde la recepción de materiales hasta el despacho de producto terminado. A continuación, se describe cada etapa de interés del proceso.
+# Recepción de materiales
+El proceso inicia recibiendo las ruedas por parte de un proveedor externo. La compañía cuenta con dos opciones, en donde ambos implementan planes de muestreo MIL-STD 105E para decidir los lotes despachados a sus clientes. La variable de interés es el diámetro de la rueda (en cm). Además, se tiene la siguiente información acerca del proceso y plan implementado por cada uno:
+| Información | Proveedor 1 | Proveedor 2
+| Volumen de producción / día | 230.600 | 210.300
+| Tamaño de lote (# ruedas / lote) | 9.500 | 10.200
+| Diámetro promedio (cm) | 6,15 | 6,05
+| Desviación estándar (cm) | 0,20 | 0,27
+| Valor nominal (cm) | 6,00 | 6,00
+| Discrepancia (cm) | 0,50 | 0,50
+| Nivel de inspección | General I | General III
+| Esquema de inspección | Normal | Reducida
+Adicionalmente, se ha acordado un porcentaje de conformidad mínimo aceptable del 96% y un porcentaje de conformidad máximo rechazable de 92,5%. La compañía recibe los lotes aprobados por el plan más conveniente para su proceso. Esto significa que el proveedor seleccionado somete cada lote completo a su plan y, si el lote es aprobado, se envía a La Juguetería S.A. Cuando los lotes están en la bodega de materia prima, el 45% de las ruedas se envían a la etapa de ensamble de camiones tolva y el resto a la etapa de ensamble de camiones mezcladora.
+# Fabricación de estructuras
+El proceso de fabricación de estructuras inicia cargando el material de polipropileno en forma de pellets a la extrusora y calentando el polímero hasta obtener una pasta. El plástico fundido se inyecta en un molde con la geometría de la estructura y luego se enfría hasta que esté lo suficientemente sólida para sacar la pieza. La variable de interés es el peso de la estructura después de abrirse el molde. Se sabe que el peso promedio es 19,70 gr con una desviación estándar de 0,45 gr. Las especificaciones son 20 ± 1,20 gr. Además, el volumen de producción de esta etapa es 50.780 estructuras por día de operación. Antes de ser enviadas a la siguiente etapa, las piezas deben pasar por una inspección utilizando un plan de muestreo RBC con rectificación. Para esto, primero se conforman lotes de 2.500 estructuras y después cada lote completo se somete al plan. Se sabe que el plan RBC fue diseñado con base en un nivel de calidad rechazable de 4,5% y que este último es 1,8 veces el nivel de calidad aceptable. Sin embargo, el jefe de producción no recuerda cuáles son los riesgos asociados a este plan. Solamente cuenta con la siguiente información:
+! ef-2023-10-curva.png | 864 | 498 | Probabilidad de rechazo según la fracción no conforme, en valores leídos a ojo. 0,005 → 0,01; 0,010 → 0,05; 0,015 → 0,16; 0,020 → 0,30; 0,025 → 0,46; 0,030 → 0,61; 0,035 → 0,73; 0,040 → 0,82; 0,045 → 0,87 a 0,88; 0,050 → 0,92; 0,055 → 0,95; 0,060 → 0,97; 0,070 → 0,99; desde 0,080 → 1,00.
+Además, el plan cuenta con una rectificación para los lotes aprobados. Esto significa que las estructuras no conformes detectadas en la inspección se reemplazan por conformes. Después, los lotes de estructuras aprobados por el plan son enviados a la etapa de ensamble. El 40% se envían a ensamble de camiones tolva y el resto al ensamble de camiones mezcladora.
+# Fabricación de accesorios: tolva y trompo
+En paralelo, se fabrican los accesorios en cada línea de producción por medio de la misma técnica de moldeo por inyección implementada para las estructuras. El volumen de producción diaria es de 16.500 tolvas y 24.200 trompos. En esta etapa interesa analizar los defectos en los accesorios tales como rugosidades, bordes filosos o decoloraciones. Se sabe que las tolvas tienen una tasa de 2,5 defectos/unidad mientras que los trompos una tasa de 3 defectos/unidad, ambos según una distribución de Poisson. Además, considere que una unidad (tolva o trompo) es no conforme si tiene al menos 6 defectos y que en esta etapa no se implementa ningún plan de inspección. Considere que todos los accesorios fabricados se envían a la etapa de ensamble.
+# Ensamble de camiones tolva
+En esta etapa se reciben las ruedas, estructuras y accesorios (tolvas) de las etapas anteriores. Los lotes son desagregados y los camiones se ensamblan encajando cada pieza en su lugar a presión. Después, los camiones tolvas se revisan con un plan CSP-2 antes de ser enviados a la etapa de despacho. En este plan, se inspecciona 1 de cada 10 unidades al encontrar 4 camiones conformes consecutivos. Si en la inspección muestral se llegase a encontrar una unidad defectuosa, se deben revisar las siguientes 3 fracciones, revisando 1 de cada 5 unidades. Si en esta última modalidad se encuentra una unidad defectuosa, se reestablece la inspección de todos los camiones ensamblados. Después de la inspección con el plan CSP-2, los camiones ensamblados se envían a la etapa de despacho.
+# Ensamble de camiones mezcladora
+Los lotes respectivos de ruedas y estructuras, junto con los lotes de accesorios (trompo) que son recibidos desde las etapas anteriores se ensamblan a presión hasta encajar cada pieza en su lugar. Una vez ensamblados, los camiones mezcladora se revisan con un plan CSP-3 antes de ser enviadas a la etapa de despacho. Este plan tiene las siguientes características:
+- Se inspeccionan 1 de cada 3 camiones al encontrar 5 unidades conformes sucesivas.
+- Si en inspección fracción se encuentra una unidad no conforme, se revisan las siguientes 4 fracciones, inspeccionando 1 de cada 10. De lo contrario, se continua en inspección fracción.
+- Siempre se revisarán las 4 fracciones, aunque se encuentran unidades no conformes en los primeros camiones inspeccionados. La modalidad de inspección cambia con base en el número de unidades no conformes encontradas:
+-- Si todas las unidades revisadas son defectuosas, se reestablece la inspección 100%.
+-- Si se encuentra máximo una unidad defectuosa, se reestablece la inspección fracción.
+-- Caso contrario, se revisan las siguientes 5 unidades consecutivas.
+- La inspección de las 5 unidades consecutivas se suspende al encontrar 3 camiones no conformes y la modalidad de inspección cambia con base en las siguientes características:
+-- Si todas las unidades son conformes, se reestablece la inspección fracción.
+-- Si se inspeccionan 5 unidades (sin importar las no conformes encontradas), se reestablece la inspección 100%.
+-- Caso contrario, se reestablece la inspección de las 4 fracciones.
+# Etapa de despacho
+Por último, se reciben los camiones tolva y camiones mezcladora para armar los kits a despachar. Cada kit se conforma de 1 camión tolva y 2 camiones mezcladoras. Las unidades se insertan en bolsas plásticas y luego se sellan para evitar daños en los productos. Los kits son enviados al cliente y considere que no hay inspección al momento del despacho. Cuando el cliente recibe el pedido, realiza inspección 100% y le devuelve los kits no conformes.
+? ¿Cuántos kits no conformes devolvería a La Juguetería S.A.?

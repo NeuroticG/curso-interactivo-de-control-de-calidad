@@ -1,0 +1,31 @@
+TecnoOficinas S.A. es una empresa productora y distribuidora de mobiliario para oficinas. Actualmente está enfrentando problemas con el control de calidad en el proceso de fabricación de archivadores, los cuales están elaborados por un mueble y dos cajones (ver foto).
+! ef-2022-10-archivador.png | 590 | 501 | Archivador: un mueble con ruedas y dos cajones, uno encima del otro. Se marcan la altura del mueble y el ancho del cajón.
+Usted, experto en la materia, ha sugerido la implementación de planes de muestreo para mejorar el nivel de calidad de los archivadores una vez ellos son distribuidos a diferentes almacenes de la ciudad. Las etapas de interés se describen a continuación.
+# Etapa de corte para fabricación de cajones
+Esta etapa inicia recibiendo 78410 tablas de madera por día de operación. Cada una se corta para darle las dimensiones necesarias con base en el diseño y se lijan para que la superficie quede lo más lisa posible. Considere que cada cajón requiere de tres tablas para su fabricación. La variable de interés es el ancho del cajón una vez terminado. Los datos históricos muestran que un cajón tiene 46.10 cm de ancho, en promedio, con una desviación de 0.43 cm mientras que los planos indican que esta variable debe ser 47.50 ± 2.10 cm. Antes de ser enviados a ensamble, los cajones pasan por una inspección mediante la implementación de un plan de muestreo RBC. Se conforman lotes de 1530 cajones y cada lote completo pasa por el plan. Sin embargo, no se tiene mucha información disponible acerca de dicho plan RBC. Solo se sabe que el nivel de calidad rechazable es 9.6% y que este último es tres veces el nivel de calidad aceptable. Además, el plan tiene un comportamiento descrito por los datos de la siguiente tabla:
+| % de no conformidad | Probabilidad rechazo | % de no conformidad | Probabilidad rechazo
+| 0,000 | 0,0000 | 0,052 | 0,3476
+| 0,004 | 0,0000 | 0,056 | 0,4201
+| 0,008 | 0,0000 | 0,060 | 0,4921
+| 0,012 | 0,0004 | 0,064 | 0,5613
+| 0,016 | 0,0020 | 0,068 | 0,6263
+| 0,020 | 0,0068 | 0,072 | 0,6857
+| 0,024 | 0,0171 | 0,076 | 0,7389
+| 0,028 | 0,0355 | 0,080 | 0,7857
+| 0,032 | 0,0637 | 0,084 | 0,8260
+| 0,036 | 0,1027 | 0,088 | 0,8603
+| 0,040 | 0,1523 | 0,092 | 0,8889
+| 0,044 | 0,2111 | 0,096 | 0,9125
+| 0,048 | 0,2770 | 0,100 | 0,9318
+| 0,052 | 0,3476 | 0,104 | 0,9473
+Después de la inspección con el plan RBC, los lotes de cajones aprobados de acuerdo con el nivel de calidad de la etapa se envían a la etapa de ensamble.
+# Etapa de corte para fabricación de muebles
+En paralelo, en otra etapa de corte se fabrican los muebles donde se insertarán los cajones para formar el archivador. Se reciben 46310 tablas de madera, las cuales también se cortan y se lijan para después ser inspeccionadas. La variable de interés es la altura del mueble, la cual debe estar entre 68 cm y 73 cm, pero las mediciones del proceso indican una altura promedio de 71.30 cm con una desviación de 1.30 cm. Tenga en cuenta que cada mueble necesita de cuatro tablas para su fabricación. Antes de enviados a ensamble, los cajones se agrupan en lotes de 480 unidades y pasan por un plan de muestreo MIL STD 105. Sin embargo, no se sabe cuál es la mejor alternativa a implementar de las siguientes dos opciones: (1) nivel general III con inspección severa o (2) nivel general II con inspección reducida. Se sabe que el nivel de calidad aceptable para esta etapa es 4% y que el nivel de calidad rechazable es 2.5 veces el aceptable. El plan a implementar debe ser aquel que beneficie a esta etapa de corte ya que se desea lograr una alta probabilidad de aprobar lotes que cumplan con el nivel de calidad aceptable. Una vez que los lotes de muebles son inspeccionados, aquellos aprobados por el plan escogido (con base en el nivel de calidad actual de esta etapa) son enviados a la etapa de ensamble.
+# Etapa de ensamble y distribución de archivadores
+Los lotes de cajones y muebles son recibidos desde las etapas anteriores y estos se desarman para utilizar los componentes en el ensamble. Los cajones de insertan y se ajustan con unos pernos mientras que al mueble se le atornillan unas ruedas para facilitar su desplazamiento (considere que todas las ruedas son conformes). Una vez ensamblados, los archivadores se revisan con un plan CSP-3 antes de su distribución final. En este plan se inspeccionan 4 de 30 archivadores al encontrar 5 archivadores conformes sucesivos. Si en la inspección fracción se detecta un archivador defectuoso, se revisan los siguientes 6 archivadores y el modo de inspección cambia con base en la cantidad de unidades revisadas y las siguientes características:
+- La inspección se suspende al encontrar 2 archivadores no conformes. Esto significa que no se necesita revisar hasta el sexto archivador si ya fueron detectados 2 archivadores no conformes en las primeras unidades.
+- Si se inspeccionan a lo sumo 3 archivadores, se continua con la inspección de las siguientes 10 fracciones, pero revisando 2 de cada 25 unidades.
+- Si se inspeccionan más de 3 archivadores, se reestablece la inspección 100%.
+- Caso contrario, se reestablece la inspección fracción, es decir, la inspección de 4 archivadores de cada 30 ensamblados.
+Todos los archivadores no conformes detectados en el plan CSP-3 se reprocesan para ajustar sus variables de calidad y luego se envían a la bodega de despacho para venderlos a un almacén de cadena.
+? Con base en la descripción de este proceso, ¿Cuántos archivadores conformes recibiría el almacén de cadena?

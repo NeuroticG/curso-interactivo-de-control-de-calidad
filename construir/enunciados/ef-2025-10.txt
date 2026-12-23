@@ -1,0 +1,57 @@
+SunRest S.A. es una empresa dedicada al diseño, fabricación y distribución de mobiliario de verano. Uno de sus productos más vendidos es la silla reclinable plegable para playa. Una silla está conformada por cuatro (4) tubos de acero, cuatro (4) bisagras, seis (6) remaches tipo A, una (1) unidad de tela, dos (2) reposabrazos, cuatro (4) tapones antideslizantes y cuatro (4) remaches tipo B, como se muestra en la siguiente imagen.
+! ef-2025-10-silla.png | 1233 | 720 | Silla reclinable y sus componentes: 4 tubos de acero, 4 bisagras, 6 remaches tipo A, 1 tela, 2 reposabrazos, 4 tapones antideslizantes y 4 remaches tipo B.
+A usted lo han contratado para analizar el desempeño de los diferentes planes de muestreo a implementar en algunas etapas del proceso, las cuales se describen a continuación:
+# Fabricación de estructura metálica (tubos de acero + bisagras + remaches tipo A + tela)
+La fabricación de la estructura metálica de la silla reclinable inicia con la elaboración de los componentes principales que conforman el sistema de soporte. Cada parte se fabrica como se describe a continuación:
+- Tubos de acero: El acero galvanizado es cortado a la longitud requerida para cada sección de la estructura. Posteriormente, los tubos se doblan en frío utilizando una máquina automatizada para formar el respaldo, el asiento y la base inferior. En esta operación se producen 340.610 tubos y se analiza el diámetro exterior de cada uno. Según el diseño técnico, un tubo debe tener un diámetro de 22 ± 0,55 milímetros (mm). Sin embargo, el proceso actual entrega tubos con un diámetro promedio de 22,01 mm y una desviación estándar de 0,19 mm.
+- Bisagras: Las bisagras se fabrican por inyección de polipropileno reforzado y constan de dos mitades articuladas que permiten el plegado del respaldo. Tras el moldeo, se perforan para su posterior fijación mediante remaches. El volumen de producción en esta etapa es de 345.700 unidades, y se analiza el espesor de cada bisagra. Las especificaciones indican que cada pieza debe tener un espesor de 8,0 ± 1,0 mm. Sin embargo, las mediciones del proceso muestran un espesor promedio de 7,98 mm con una desviación estándar de 0,35 mm.
+- Remaches tipo A: Los remaches se fabrican mediante moldeo por inyección con polímeros de alta resistencia. En esta operación se obtienen 518.800 remaches y se analiza su longitud. Según las especificaciones, esta debe ser de 1,50 ± 0,30 centímetros (cm). Sin embargo, del proceso se obtienen remaches con una longitud promedio de 1,51 cm y una desviación estándar de 0,11 cm.
+- Tela del asiento: La tela del asiento reclinable se suministra en rollos y es seccionada mediante equipos de corte automático. En esta etapa se procesan 86.500 unidades de tela y se analiza la cantidad de manchas visibles por unidad. Una tela se considera aceptable si presenta máximo dos manchas. Además, del proceso se sabe que una tela tiene 0,35 manchas en promedio, según una distribución de Poisson.
+Una vez fabricados los componentes, los cuatro tubos de acero se ensamblan entre sí para formar la estructura base de la silla. Luego, las bisagras plásticas se colocan en los puntos de unión entre respaldo y asiento, permitiendo el sistema de plegado. Los remaches se insertan para fijar tanto las bisagras como los extremos de la tela, la cual se ajusta sobre la estructura mediante tensión controlada. Una vez realizada la unión de los componentes, se conforman lotes de estructuras y cada lote completo se inspecciona utilizando uno de los siguientes planes MIL-STD 105E:
+- Opción 1: Lotes de 9.500 estructuras, nivel de inspección general I y esquema normal.
+- Opción 2: Lotes de 10.750 estructuras, nivel de inspección general III y esquema reducido.
+El Jefe del Departamento de Calidad busca implementar el plan que ofrezca una alta probabilidad de rechazar lotes con baja calidad. Además, se sabe que el porcentaje mínimo de conformidad aceptable es del 96% y el porcentaje de conformidad máximo rechazable corresponde al 92,5%. Los lotes de estructuras que sean aprobados por el plan seleccionado, en función del nivel de calidad actual del proceso, se envían a la etapa de ensamble.
+# Fabricación de reposabrazos
+La fabricación de los reposabrazos inicia con el moldeo por inyección de polipropileno, utilizando moldes de cavidad que permiten dar forma ergonómica a cada pieza. Una vez moldeados, los reposabrazos son liberados del molde y enfriados. En esta operación se obtienen 128.500 unidades, los cuales se agrupan en lotes de 1.430 piezas. Después, los lotes son revisados mediante un plan de muestreo RBC para analizar el ancho (5,0 ± 0,6 cm), debido a su impacto en la comodidad del usuario. Del proceso se sabe que el ancho promedio de los reposabrazos es de 5,04 cm, con una desviación estándar de 0,30 cm. Para la inspección, se revisa el 9% de cada lote y el plan fue diseñado con un porcentaje de conformidad máximo rechazable de 93%. Sin embargo, no se dispone de más información sobre el desempeño del plan. Solo se tiene la siguiente tabla:
+| Valor esperado de unidades no conformes en la muestra | Probabilidad de rechazo
+| 1,29 | 0,0000
+| 1,93 | 0,0000
+| 2,57 | 0,0030
+| 3,22 | 0,0120
+| 3,86 | 0,0330
+| 4,50 | 0,0790
+| 5,15 | 0,1400
+| 5,79 | 0,2200
+| 6,44 | 0,3130
+| 7,08 | 0,4120
+| 7,72 | 0,5120
+| 8,37 | 0,6060
+| 9,01 | 0,7010
+| 9,65 | 0,7710
+| 10,30 | 0,8290
+| 10,94 | 0,8750
+| 11,58 | 0,9100
+| 12,23 | 0,9370
+| 12,87 | 0,9560
+Se desea que el diseño del plan beneficie a esta etapa, es decir, que tenga una alta probabilidad de aceptar lotes con buena calidad. Además, para mejorar el nivel de calidad de los lotes aprobados por el plan de muestreo, los reposabrazos no conformes detectados durante la inspección son reemplazados por unidades conformes. Una vez aprobados con base en su nivel de conformidad, los lotes se trasladan a la etapa de ensamble.
+# Fabricación de tapones antideslizantes
+Los tapones plásticos se fabrican por moldeo por inyección utilizando polietileno de alta densidad. Una vez fabricados, se enfrían y se agrupan para su inspección. Antes de ser enviados a la etapa de ensamble, se evalúa su peso (18 ± 2 gramos) mediante un plan CSP-3. Del proceso se obtienen 475.000 unidades, con un peso promedio de 17,95 gramos y una desviación estándar de 1,74 gramos. El plan CSP-3 tiene las siguientes características:
+- Se inspeccionan 1 de cada 3 tapones al encontrar 4 unidades conformes sucesivas.
+- Si en inspección fracción:
+-- Se detecta un tapón no conforme por exceso de peso, se revisan las siguientes 6 unidades consecutivas.
+-- Se detecta un tapón no conforme por ser demasiado liviano, se revisan las siguientes fracciones de una de las siguientes dos formas:
+--- Se revisan 5 fracciones, inspeccionando 2 de cada 15 unidades, el 25% de las veces.
+--- Se revisan 7 fracciones, inspeccionando 1 de cada 10 unidades, el 75% de las veces.
+-- Caso contrario, se continua en inspección fracción.
+- Siempre se revisarán todas las fracciones. La modalidad de inspección cambia con base en las siguientes consideraciones (aplica para ambas fracciones):
+-- Se reestablece la inspección fracción si todas las unidades revisadas son conformes.
+-- Se reestablece la inspección 100% si se encuentra mínimo 4 unidades no conformes.
+-- Caso contrario, se revisan las siguientes 6 unidades consecutivas.
+- La inspección de las 6 unidades consecutivas se suspende al encontrar 3 tapones no conformes y la modalidad de inspección cambia de acuerdo con las siguientes características:
+-- Se reestablece la inspección 100% si se detectan unidades no conformes al revisar 6 tapones.
+-- Se reestablece la inspección de 5 o 7 fracciones si se inspeccionan máximo 5 unidades.
+-- Caso contrario, se reestablece la inspección fracción.
+Todos los tapones no conformes detectados se reemplazan por unidades conformes almacenadas en inventario. Una vez completada la inspección por el plan, los tapones antideslizantes se envían a la etapa de ensamble.
+# Etapa de ensamble
+Finalmente, se reciben las estructuras metálicas, los reposabrazos y los tapones. El armado de la silla continúa con la fijación de los reposabrazos plásticos en los laterales superiores, utilizando remaches tipo B que aseguran una sujeción firme y alineada. Se cuenta con 231.750 unidades de este componente, cuyo nivel de calidad es equivalente al de los remaches tipo A. Luego, se insertan los tapones plásticos antideslizantes en los extremos inferiores de la estructura, lo que aporta estabilidad y protección al contacto con el suelo. Una vez integrados todos los componentes, las sillas son empacadas para su venta en almacenes de cadena.
+? ¿Cuántas sillas conformes se envían a los almacenes?
